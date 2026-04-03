@@ -1,71 +1,83 @@
-# Linguistic Nepotism: Trading-off Quality for Language Preference in Multilingual RAG
-
-Authors: Dayeon Ki, Marine Carpuat, Paul McNamee, Daniel Khashabi, Eugene Yang, Dawn Lawrie, Kevin Duh
-
-This repository contains the code and dataset for our paper **Linguistic Nepotism: Trading-off Quality for Language Preference in Multilingual RAG**.
-
 <div align="center">
-<img src="https://github.com/user-attachments/assets/b3415a65-ccac-4468-a291-07602cb95509" style="width: 15px;" alt="code"> <b><a href=https://github.com/dayeonki/linguistic_nepotism>Code</a></b> | <img src="https://github.com/user-attachments/assets/fc2ca3c2-3e78-4ca4-a208-448c0a6c7068" style="width: 15px;" alt="paper"> <b><a href=https://drive.google.com/file/d/1W_NOJW6CWttrUEhd0J8rqroQ4rTmn1fb/view?usp=sharing>Paper</a></b>
+
+ # Linguistic Nepotism: Trading-off Quality for <br> Language Preference in Multilingual RAG
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/6e45bc30-bc51-4fff-8db2-ca6c0357e084" width="3000">
+</p>
+
+<a href=https://dayeonki.github.io/>Dayeon Ki</a><sup>1</sup>, <a href=https://www.cs.umd.edu/~marine/>Marine Carpuat<a><sup>1</sup>, <a href=https://pmcnamee.net/>Paul McNamee</a><sup>2</sup>, <a href=https://danielkhashabi.com/>Daniel Khashabi</a><sup>2</sup>, <a href=https://www.eugene.zone/>Eugene Yang</a><sup>2</sup>, <a href=https://hltcoe.jhu.edu/researcher/dawn-lawrie/>Dawn Lawrie</a><sup>2</sup>, <a href=https://www.cs.jhu.edu/~kevinduh/>Kevin Duh</a><sup>2</sup>
+<br>
+<sup>1</sup>University of Maryland, <sup>2</sup>Johns Hopkins University
+<br>
+
+This repository contains the code and dataset for our paper <br> **Linguistic Nepotism: Trading-off Quality for Language Preference in Multilingual RAG**.
+
+<p>
+  <a href="https://arxiv.org/abs/2509.13930" target="_blank" style="text-decoration:none">
+    <img src="https://img.shields.io/badge/arXiv-Paper-b31b1b?style=flat&logo=arxiv" alt="arXiv">
+  </a>
+</p>
+
 </div>
 
+---
 
-## Abstract
-Multilingual Retrieval-Augmented Generation (mRAG) systems enable language models to answer knowledge-intensive queries with citation-supported responses across languages. 
-While such systems have been proposed, an open questions is whether the mixture of different document languages impacts generation and citation in unintended ways. 
+## 👾 TL;DR
+Multilingual Retrieval-Augmented Generation (mRAG) systems enable language models to answer knowledge-intensive queries with citation-supported responses across languages. An open questions is whether the mixture of different document languages impacts generation and citation in unintended ways. 
 To investigate, we introduce a controlled methodology using model internals to measure language preference while holding other factors such as document relevance constant. 
-Across eight languages and six open-weight models, we find that models preferentially cite English sources when queries are in English, with this bias amplified for lower-resource languages and for documents positioned mid-context. 
-Crucially, we find that models sometimes trade-off document relevance for language preference, indicating that citation choices are not always driven by informativeness alone. 
-Our findings shed light on how language models leverage multilingual context and influence citation behavior.
 
 
-## Quick Links
-- [Overview](#overview)
-- [Dataset/Languages/Models](#dataset/languages/models)
-- [(1) Generate Reference Reports](#(1)-generate-reference-reports)
-- [(2) Filter for Supported Statements](#(2)-filter-for-supported-statements)
-- [(3) Next Token Analysis](#(3)-next-token-analysis)
-- [Logit Lens Analysis](#logit-lens-analysis)
-- [ContextCite Analysis](#contextcite-analysis)
-- [Effect of Query Language](#effect-of-query-language)
-- [Relevance vs. Language](#relevance-vs.-language)
+## 📰 News
+- **`2026-04-03`** We release our code and dataset!
 
 
-## Overview
-We show both (i) synthetic data generation (in blue) and (ii) measurement method (in pink). 
+## ✏️ Content
+- [🗺️ Overview](#overview)
+- [🚀 Quick Start](#quick_start)
+  - [Data Preparation](#data-preparation)
+  - [Generate Reference Reports](#generate-reference-reports)
+  - [Next Token Analysis](#next-token-analysis)
+  - [Logit Lens Analysis](#logit-lens-analysis)
+  - [ContextCite Analysis](#contextcite-analysis)
+  - [Query Language Analysis](#query-language-analysis)
+  - [Relevance Language Analysis](#relevance-language-analysis)
+- [🤲 Citation](#citation)
+- [📧 Contact](#contact)
+
+---
+
+<a id="overview"></a>
+## 🗺️ Overview
+
+We show both (1) synthetic data generation (in blue) and (2) measurement method (in pink). 
 Given an English query and its K relevant evidence documents, we first translate the documents into multiple languages (Step 1). 
 We then generate a reference citation-supported report for each query using the query and evidence documents (Step 2). 
 The report consists of sentence-level statements, each paired with a single citation ID. 
 For each report, we retain only statements that are verified (Step 3). 
 Language preference is detected when the next token prediction accuracy for the correct citation ID decreases as the language of the cited document is varied (Step 4).
 
-<p align="center">
-  <img src="https://github.com/user-attachments/assets/6e45bc30-bc51-4fff-8db2-ca6c0357e084" width="3000">
-</p>
+
+### Results
+<div align="center">
+<img width="977" height="267" alt="Screenshot 2026-04-03 at 2 17 26 PM" src="https://github.com/user-attachments/assets/fc5d7138-d5d1-4ce6-9a80-e760e43be80b" />
+</div>
 
 
 
-## Dataset/Languages/Models
 
-- **Dataset**
-  - ELI5 (Explain Like I'm Five): English long-form QA dataset (#: 270 queries)
-  - Need all relevant documents (human-picked) for answering the question
-  - Directory: `data/eli5` (`/single_token`: single token, `/multi_token`: multi token, `/comet`: COMET-QE scores)
-  - Requirements for choosing the appropriate dataset:
-    - Assume K relevant documents per query is already retrieved (post-retrieval stage)
-    - More than 2 relevant documents per query
-    - Currently no mRAG dataset with a query + parallel documents in diff. languages, rely on machine translation
+<a id="quick_start"></a>
+## 🚀 Quick Start
 
-- **Languages**
-  - 8 non-English languages varying resource level, language family, writing script
-  - Arabic, Bengali, Spanish, French, Korean, Russian, Swahili, Chinese
-  <img width="600" height="260" alt="Screenshot 2025-09-13 at 1 01 32 PM" src="https://github.com/user-attachments/assets/8f4ce566-1a88-4175-87b1-0bfc506c6e0a" />
+### Data Preparation
 
-- **Models**
-  - Only consider open-weights LLMs with access to internal representations
-  - Models with relatively large context window to fit document context
-  - LLaMA-3 8B, 70B, Qwen-3 8B, 14B, Gemma-3 27B, Aya23 8B
-  <img width="600" height="148" alt="Screenshot 2025-09-13 at 1 02 03 PM" src="https://github.com/user-attachments/assets/42ebc0b3-dca3-40c1-8a82-99c40eab3d30" />
-
+- ELI5 (Explain Like I'm Five): English long-form QA dataset (#: 270 queries)
+- Need all relevant documents (human-picked) for answering the question
+- Directory: `data/eli5` (`/single_token`: single token, `/multi_token`: multi token, `/comet`: COMET-QE scores)
+- Requirements for choosing the appropriate dataset:
+  - Assume K relevant documents per query is already retrieved (post-retrieval stage)
+  - More than 2 relevant documents per query
+  - Currently no mRAG dataset with a query + parallel documents in diff. languages, rely on machine translation
 - **Pre-processing functions**
   - `data/google_translate.py`: Code to translate English source to target languages with Google Translate API
   - `data/comet_quality.py`: Code to measure COMET-QE scores between source sentences and MT
@@ -78,14 +90,14 @@ Language preference is detected when the next token prediction accuracy for the 
   - `data/tower_translate.py`: Code to translate English to target languages with Tower-Instruct (alternative MT system)
 
 
-
-## (1) Generate Reference Reports
+### Generate Reference Reports
 - **Description:** Given user query + relevant K docs, generate "reference" evidence-supported reports using a strong model
     - Strong model is determined by the model receiving most votes from SciArena benchmark (report generation/citation benchmark)
 - `code/get_report.py`: Code to generate gold reports using GPT o3 (for English query + relevant docs)
 - `code/get_report_l.py`: Code to generate gold reports using GPT o3 (for non-English query + relevant docs)
 
-## (2) Filter for Supported Claims
+
+### Filter for Supported Claims
 - **Description:** Use LLM-as-judge ensemble to ask for supportness of each claim & Use NLI entailment classifier to predict entailment relationship.
 - Run in the order of `get_claims`, then `get_ensemble`.
     - `code/get_claims.py`: Code for collecting claims (for English query + relevant docs)
@@ -94,14 +106,15 @@ Language preference is detected when the next token prediction accuracy for the 
     - `code/get_ensemble_l.py`: Code for combining judgments (for non-English query + relevant docs)
 - Generated reports per language are in `code/report/`.
 
-## (3) Next Token Analysis
+
+### Next Token Analysis
 - **Description:** Given each claim + citation bracket, get next token probability of the document ID token in 2 ways: (1) Natural probability; without any constraint, what the model naturally outputs, (2) Constrained probability; restrict prediction to only relevant document ID tokens (e.g., 1,2,3).
 - **Hypothesis:** If the accuracy of correct predictions of the document ID as the next token is higher when the document is provided in English compared to its non-English counterparts, this indicates a language preference toward citing English documents.
      - `code/main_run.py`: Code for getting next token probabilities
 - Evaluation code for citation accuracy is in `code/evaluate.py`.
 
 
-## Logit Lens Analysis
+### Logit Lens Analysis
 
 Does the model settle on its initial choice and persist with it or does it initially favor English documents before shifting toward the correct target language citation? 
 To understand how the language preference unfolds during generation, we employ logit lens, which maps intermediate state representations of LLMs into the vocabulary space, enabling the ability to track a model's token prediction across layers. 
@@ -113,7 +126,7 @@ For each statement, we check whether the top-1 token prediction at a given layer
     - Visualization of logit lens analysis are in `analysis/vis_logitlens`.
 
 
-## ContextCite Analysis
+### ContextCite Analysis
 
 While citation accuracy explains corroborative attribution, which identifies sources that support a statement, we further analyze contributive attribution, which captures sources that causally influence the model’s generation.
 
@@ -123,7 +136,7 @@ While citation accuracy explains corroborative attribution, which identifies sou
     - Score @k: ContextCite attribution score for the attributed part (when it's part of the correct document) (higher = more confidence)
 
 
-## Effect of Query Language
+### Query Language Analysis
 
 To examine whether the English preference pattern persists when the query itself is in a language other than English, we translate the query and evidence documents into the query language and run 4 variants.
 
@@ -138,13 +151,12 @@ To examine whether the English preference pattern persists when the query itself
     - Results are in `code/result_qlang_1` and `code/result_qlang_2`.
 
 
-## Relevance vs. Language
+### Relevance Language Analysis
 
 Between relevance and language, which exerts a stronger influence on model citation behavior?
 For this experiment, we use a different RAG dataset, MIRACL, which is composed of short-form and long-form questions. We only use the English subset.
 - Relevant + Irrelevant (distractor) documents given
 - Directory: `data/miracl` (`/n1`: subset with 1 relevant doc, `/n1_comet`: COMET-QE scores)
-
 - `code/main_run_miracl_n1.py`: Code for running for MIRACL, where documents in different languages contain non-overlapping content
     - Use 1 relevant + 1 distractor (irrelevant) document.
     - Two conditions are tested: (1) XX (relevant) - English (irrelevant) and (2) English (relevant) - XX (irrelevant)
@@ -153,9 +165,23 @@ For this experiment, we use a different RAG dataset, MIRACL, which is composed o
     - Baseline: English (relevant) - English (irrelevant)
     - Results are in `code/result_miracl_n1`.
 
+---
 
+<a id="citation"></a>
+## 🤲 Citation
+If you find our work useful in your research, please consider citing our work:
+```
+@misc{ki2025linguisticnepotismtradingoffquality,
+      title={Linguistic Nepotism: Trading-off Quality for Language Preference in Multilingual RAG}, 
+      author={Dayeon Ki and Marine Carpuat and Paul McNamee and Daniel Khashabi and Eugene Yang and Dawn Lawrie and Kevin Duh},
+      year={2025},
+      eprint={2509.13930},
+      archivePrefix={arXiv},
+      primaryClass={cs.CL},
+      url={https://arxiv.org/abs/2509.13930}, 
+}
+```
 
-## Citation
-```
-TBD
-```
+<a id="contact"></a>
+## 📧 Contact
+For questions, issues, or collaborations, please reach out to [dayeonki@umd.edu](mailto:dayeonki@umd.edu).
