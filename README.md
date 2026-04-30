@@ -11,7 +11,7 @@
 <sup>1</sup>University of Maryland, <sup>2</sup>Johns Hopkins University
 <br>
 
-This repository contains the code and dataset for our paper <br> **Linguistic Nepotism: Trading-off Quality for Language Preference in Multilingual RAG**.
+This repository contains the code and dataset for our ICML 2026 Spotlight paper <br> **Linguistic Nepotism: Trading-off Quality for Language Preference in Multilingual RAG**.
 
 <p>
   <a href="https://arxiv.org/abs/2509.13930" target="_blank" style="text-decoration:none">
@@ -29,6 +29,7 @@ To investigate, we introduce a controlled methodology using model internals to m
 
 
 ## 📰 News
+- **`2026-04-30`** Our paper is accepted as ICML 2026 Spotlight!
 - **`2026-04-03`** We release our code and dataset!
 
 
