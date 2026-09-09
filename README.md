@@ -172,14 +172,13 @@ For this experiment, we use a different RAG dataset, MIRACL, which is composed o
 ## 🤲 Citation
 If you find our work useful in your research, please consider citing our work:
 ```
-@misc{ki2025linguisticnepotismtradingoffquality,
-      title={Linguistic Nepotism: Trading-off Quality for Language Preference in Multilingual RAG}, 
-      author={Dayeon Ki and Marine Carpuat and Paul McNamee and Daniel Khashabi and Eugene Yang and Dawn Lawrie and Kevin Duh},
-      year={2025},
-      eprint={2509.13930},
-      archivePrefix={arXiv},
-      primaryClass={cs.CL},
-      url={https://arxiv.org/abs/2509.13930}, 
+@inproceedings{
+ ki2026linguistic,
+ title={Linguistic Nepotism: Trading-off Quality for Language Preference in Multilingual {RAG}},
+ author={Dayeon Ki and Marine Carpuat and Paul McNamee and Daniel Khashabi and Eugene Yang and Dawn Lawrie and Kevin Duh},
+ booktitle={Forty-third International Conference on Machine Learning},
+ year={2026},
+ url={https://openreview.net/forum?id=MDfCV0UHSb}
 }
 ```
 
